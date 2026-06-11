@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- header -->
+  <div class="header">
+    <h1>🦇 Employee Management System</h1>
+    <p>Manage your team from the Batcave</p>
+  </div>
+
+  <!-- add / edit form -->
+  <div class="form-box">
+    <h2 id="formTitle">Add Employee</h2>
+
+    <div class="form-grid">
+      <input type="text" id="empName" placeholder="Full Name" />
+      <input type="text" id="empDept" placeholder="Department" />
+      <input type="text" id="empRole" placeholder="Role" />
+      <input type="number" id="empSalary" placeholder="Salary in ₹" />
+      <input type="date" id="empJoin" />
+    </div>
+
+    <div class="form-btns">
+      <button id="addBtn" onclick="addEmployee()">Add Employee</button>
+      <button id="cancelBtn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+    </div>
+
+    <p id="formError" class="error-msg"></p>
+  </div>
+
+  <!-- search bar -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Search by name or department..." oninput="searchEmployees()" />
+  </div>
+
+  <!-- employee table -->
+  <div class="table-box">
+    <h2>All Employees <span id="empCount"></span></h2>
+    <div class="table-wrap">
+      <table id="empTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Role</th>
+            <th>Salary</th>
+            <th>Join Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="empBody">
+          <!-- rows go here -->
+        </tbody>
+      </table>
+    </div>
+    <p id="emptyMsg" class="empty-msg">No employees found. Add one above.</p>
+  </div>
+
+  <!-- delete confirmation popup -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h3>Are you sure?</h3>
+      <p>This employee will be permanently deleted.</p>
+      <div class="popup-btns">
+        <button onclick="confirmDelete()">Yes, Delete</button>
+        <button onclick="closePopup()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
